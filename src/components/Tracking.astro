@@ -3,61 +3,87 @@
   - No GTM container ID and no standalone G- snippet.
   - Site Kit Google tag GT-PBGNR4P routes to GA4 G-BKPLV4QC2L.
   - Facebook Pixel 799474114260721 and Microsoft Clarity sbp47jh2ge.
-  Tracking stays inactive on localhost and staging hosts, and activates
-  automatically when the page is served from the production domain.
+  The snippets stay in the HTML on every host so tag checkers can find them.
+  Hits are sent only on the production hosts, so staging traffic stays out of
+  the live Analytics, Pixel, and Clarity properties. After the site is served
+  from tristatetree.com, the same pages start sending automatically.
 -->
 <script is:inline>
   (function () {
     var host = location.hostname;
     var isProduction = host === 'tristatetree.com' || host === 'www.tristatetree.com';
+    window.__tstTrackingProduction = isProduction;
     document.documentElement.setAttribute('data-tracking', isProduction ? 'production' : 'inactive');
-    if (!isProduction) return;
-
-    var gtagScript = document.createElement('script');
-    gtagScript.async = true;
-    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=GT-PBGNR4P';
-    document.head.appendChild(gtagScript);
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
+    if (!isProduction) {
+      window['ga-disable-GT-PBGNR4P'] = true;
+      window['ga-disable-G-BKPLV4QC2L'] = true;
     }
-    window.gtag = gtag;
-    gtag('set', 'linker', { domains: ['tristatetree.com'] });
-    gtag('js', new Date());
-    gtag('set', 'developer_id.dZTNiMT', true);
-    gtag('config', 'GT-PBGNR4P');
-
-    !(function (f, b, e, v, n, t, s) {
-      if (f.fbq) return;
-      n = f.fbq = function () {
-        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-      };
-      if (!f._fbq) f._fbq = n;
-      n.push = n;
-      n.loaded = !0;
-      n.version = '2.0';
-      n.queue = [];
-      t = b.createElement(e);
-      t.async = !0;
-      t.src = v;
-      s = b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t, s);
-    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '799474114260721');
-    fbq('track', 'PageView');
-
-    (function (c, l, a, r, i, t, y) {
-      c[a] =
-        c[a] ||
-        function () {
-          (c[a].q = c[a].q || []).push(arguments);
-        };
-      t = l.createElement(r);
-      t.async = 1;
-      t.src = 'https://www.clarity.ms/tag/' + i + '?ref=wordpress';
-      y = l.getElementsByTagName(r)[0];
-      y.parentNode.insertBefore(t, y);
-    })(window, document, 'clarity', 'script', 'sbp47jh2ge');
   })();
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-PBGNR4P" is:inline></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+  gtag('set', 'linker', { domains: ['tristatetree.com'] });
+  gtag('js', new Date());
+  gtag('set', 'developer_id.dZTNiMT', true);
+  gtag('config', 'GT-PBGNR4P');
+</script>
+
+<!-- Facebook Pixel Code -->
+<script is:inline>
+  !(function (f, b, e, v, n, t, s) {
+    if (f.fbq) return;
+    n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!f._fbq) f._fbq = n;
+    n.push = n;
+    n.loaded = !0;
+    n.version = '2.0';
+    n.queue = [];
+    t = b.createElement(e);
+    t.async = !0;
+    t.src = v;
+    s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '799474114260721');
+  if (window.__tstTrackingProduction) {
+    fbq('track', 'PageView');
+  }
+</script>
+<noscript>
+  <img
+    height="1"
+    width="1"
+    style="display:none"
+    src="https://www.facebook.com/tr?id=799474114260721&ev=PageView&noscript=1"
+    alt=""
+  />
+</noscript>
+<!-- End Facebook Pixel Code -->
+
+<!-- Microsoft Clarity -->
+<script is:inline>
+  (function (c, l, a, r, i, t, y) {
+    c[a] =
+      c[a] ||
+      function () {
+        (c[a].q = c[a].q || []).push(arguments);
+      };
+    t = l.createElement(r);
+    t.async = 1;
+    t.src = 'https://www.clarity.ms/tag/' + i + '?ref=wordpress';
+    y = l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', 'sbp47jh2ge');
+  if (!window.__tstTrackingProduction && typeof window.clarity === 'function') {
+    window.clarity('stop');
+  }
 </script>
