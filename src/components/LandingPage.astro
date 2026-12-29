@@ -1,0 +1,35 @@
+---
+import BannerHero from './BannerHero.astro';
+import PageSidebar from './PageSidebar.astro';
+
+interface Props {
+  h1: string;
+  html?: string;
+  sidebar?: boolean;
+  sidebarVariant?: 'services' | 'areas' | 'blog';
+  privacy?: boolean;
+}
+
+const { h1, html = '', sidebar = true, sidebarVariant = 'services', privacy = false } = Astro.props;
+
+const wrapLightbox = (img: string) => {
+  const src = img.match(/\ssrc="([^"]+)"/)?.[1] ?? '';
+  const alt = img.match(/\salt="([^"]*)"/)?.[1] ?? 'Open image';
+  return `<figure><a href="${src}" data-lightbox="${src}" aria-label="Open ${alt}">${img}</a></figure>`;
+};
+
+const preparedHtml = html
+  .replace(/(?:<figure class="landing-photo">[\s\S]*?<\/figure>\s*){2,}/g, (block) => {
+    return `<div class="landing-gallery">${block.replace(/ class="landing-photo"/g, '')}</div>`;
+  })
+  .replace(/<figure(?: class="landing-photo")?>(<img\b[^>]*>)<\/figure>/g, (_, img: string) => wrapLightbox(img));
+---
+
+<BannerHero title={h1} />
+<section class:list={['landing', privacy && 'landing--privacy']}>
+  <div class:list={['landing__inner', !sidebar && 'landing__inner--full']}>
+    <div class="landing-body" set:html={preparedHtml} />
+    {sidebar && <PageSidebar variant={sidebarVariant} />}
+  </div>
+</section>
+<slot />

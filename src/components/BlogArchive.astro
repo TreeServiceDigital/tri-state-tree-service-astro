@@ -1,0 +1,26 @@
+---
+import type { ArchivePost } from '../data/content';
+import ArchiveList from './ArchiveList.astro';
+import PageSidebar from './PageSidebar.astro';
+import BannerHero from './BannerHero.astro';
+
+interface Props {
+  h1: string;
+  posts: ArchivePost[];
+  pagination?: { older: string; newer: string };
+  banner?: boolean;
+}
+
+const { h1, posts, pagination, banner = false } = Astro.props;
+---
+
+{banner && <BannerHero title={h1} />}
+<section class="landing">
+  <div class="landing__inner">
+    <div>
+      {!banner && <h1 class="archive-title">{h1}</h1>}
+      <ArchiveList posts={posts} pagination={pagination} />
+    </div>
+    <PageSidebar variant="blog" />
+  </div>
+</section>

@@ -1,0 +1,361 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+
+const services = [
+  {
+    href: '/services/tree-removal/',
+    title: 'Tree Removal',
+    text: 'Safe removal of dead, leaning or storm-damaged trees, including large trees close to your home.',
+    image: '/images/service-tree-removal.webp',
+    width: 443,
+    height: 590,
+    alt: 'Tri-State Tree Service crane lifting a pine tree during a tree removal in Pensacola',
+    position: '50% 35%',
+  },
+  {
+    href: '/services/tree-trimming-pruning/',
+    title: 'Tree Trimming and Pruning',
+    text: 'Keeps trees healthy, shapes them and clears roofs, lines and driveways.',
+    image: '/images/service-tree-trimming.webp',
+    width: 443,
+    height: 590,
+    alt: 'Tri-State arborist in a bucket lift trimming a large pine tree',
+    position: '50% 30%',
+  },
+  {
+    href: '/services/emergency-services-storm-cleanup/',
+    title: 'Emergency and Storm Cleanup',
+    text: 'Fallen trees and hazardous limbs, handled any hour of the day or night.',
+    image: '/images/service-emergency.webp',
+    width: 720,
+    height: 960,
+    alt: 'Tri-State crew member cutting up a fallen log beside a Tri-State dump truck',
+    position: '50% 45%',
+  },
+  {
+    href: '/services/stump-grinding-root-removal/',
+    title: 'Stump Grinding and Root Removal',
+    text: 'Takes the stump and roots out so you can replant, build or mow.',
+    image: '/images/service-stump-grinding.webp',
+    width: 443,
+    height: 590,
+    alt: 'Tri-State crew member on the stump of a large oak after removal at a Pensacola home',
+    position: '50% 60%',
+  },
+  {
+    href: '/services/land-clearing/',
+    title: 'Land Clearing',
+    text: 'Clears lots and acreage for building, driveways or fields.',
+    image: '/images/service-land-clearing.webp',
+    width: 720,
+    height: 960,
+    alt: 'Tri-State crew member moving a large oak log with a loader',
+    position: '50% 55%',
+  },
+  {
+    href: '/services/excavation/',
+    title: 'Excavation',
+    text: 'Site work that goes along with clearing and removal jobs.',
+    image: '/images/service-excavation.webp',
+    width: 1000,
+    height: 667,
+    alt: 'Tri-State crew member operating a skid steer loader with the bucket raised',
+    position: '60% 50%',
+  },
+  {
+    href: '/services/tree-healthcare/',
+    title: 'Tree Health Care',
+    text: 'Helps stressed or declining trees recover before removal is the only option.',
+    image: '/images/service-tree-health.webp',
+    width: 720,
+    height: 960,
+    alt: 'Tri-State arborists working on a large tree',
+    position: '50% 35%',
+  },
+  {
+    href: '/services/commercial-tree-services/',
+    title: 'Commercial Tree Service',
+    text: 'Tree care for HOAs, property managers and businesses.',
+    image: '/images/service-commercial.webp',
+    width: 590,
+    height: 439,
+    alt: 'Tri-State crane truck set up at a job site',
+    position: '50% 50%',
+  },
+];
+
+const faqs = [
+  {
+    q: 'What tree services do you offer?',
+    a: 'Tree removal, trimming and pruning, emergency storm cleanup, stump grinding, land clearing, excavation, tree health care and commercial tree service for Pensacola and the Gulf Coast.',
+  },
+  {
+    q: 'How much does tree removal cost in Pensacola?',
+    a: 'It depends on the tree’s size and height, how close it is to your house or power lines, how easy it is to reach and whether it’s already damaged. We give free estimates so the price is based on your tree, not an average.',
+  },
+  {
+    q: 'Is tree trimming really necessary?',
+    a: 'Often, yes. Trimming removes dead or weak limbs before a storm does, keeps branches off your roof and helps the tree grow stronger. We’ll tell you if a tree doesn’t need work.',
+  },
+  {
+    q: 'Do I need a permit to remove a tree in Pensacola?',
+    a: 'Sometimes. Rules differ by city and county and by the type and size of the tree. We can help you check before any work starts.',
+    permit: true,
+  },
+  {
+    q: 'Can I remove a tree myself?',
+    a: 'Small trees, maybe. Anything large, near a structure or near power lines is dangerous and best left to trained, insured crews.',
+  },
+  {
+    q: 'Do you work nights and weekends?',
+    a: 'Yes. We’re open 24/7 for storm damage and emergencies.',
+  },
+];
+---
+
+<Layout
+  title="Tree Service in Pensacola, FL | Tri-State Tree Service"
+  description="Family-owned Pensacola tree service since 1983. Tree removal, trimming, stump grinding and 24/7 storm response. Licensed and insured. Free estimates."
+  path="/"
+  preloadHero={true}
+>
+  <div class="home">
+    <section class="hero">
+      <div class="hero__media">
+        <img
+          src="/images/hero-heritage-oak-1280.webp"
+          srcset="/images/hero-heritage-oak-768.webp 768w, /images/hero-heritage-oak-1280.webp 1200w, /images/hero-heritage-oak.webp 1440w"
+          sizes="100vw"
+          width="1200"
+          height="675"
+          alt="Heritage oak tree on a Pensacola property after professional tree care"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content wrap">
+        <h1>Pensacola Tree Service, Family Owned Since 1983</h1>
+        <p class="lede">
+          Tree removal, trimming, stump grinding and 24/7 storm response across Pensacola and the Gulf Coast.
+          Licensed, insured and backed by ISA-certified arborists.
+        </p>
+        <div class="tbtns">
+          <a class="tbtn tbtn-primary" href="#estimate">Get a free estimate</a>
+          <a class="tbtn tbtn-ghost" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="wrap">
+        <div class="strip__item">
+          <b>Since 1983</b>
+          <span>Family owned</span>
+        </div>
+        <a class="strip__item" href="/reviews/">
+          <b>4.4 stars</b>
+          <span>From over 400 Google reviews</span>
+        </a>
+        <div class="strip__item">
+          <b>Licensed and insured</b>
+          <span>Certificate available to download</span>
+        </div>
+        <div class="strip__item">
+          <b>Open 24/7</b>
+          <span>For storms and emergencies</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="body-section">
+      <div class="wrap">
+        <h2>Tree care for Pensacola homes and businesses</h2>
+        <p class="intro">
+          From one dead limb to a full lot, our crews handle the work safely and explain the plan before we start.
+          Each service links to its page.
+        </p>
+        <div class="svc">
+          {
+            services.map((service) => (
+              <article class="card">
+                <a class="ph" href={service.href} tabindex="-1" aria-hidden="true">
+                  <img
+                    src={service.image}
+                    alt={service.alt}
+                    width={service.width}
+                    height={service.height}
+                    loading="lazy"
+                    style={`object-position:${service.position}`}
+                  />
+                </a>
+                <h3>
+                  <a href={service.href}>{service.title}</a>
+                </h3>
+                <p>{service.text}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="subnote">Not sure what you need? Request a free estimate and we’ll tell you plainly.</p>
+      </div>
+    </section>
+
+    <section class="body-section" style="padding-top:10px">
+      <div class="wrap">
+        <h2>A local family company you can trust with your trees</h2>
+        <div class="feature">
+          <div>
+            <p>
+              Tri-State Tree Service has worked on Pensacola trees since 1983. We’re a family-owned company, and we
+              treat your property the way we’d want ours treated.
+            </p>
+            <ul>
+              <li>
+                <b>Family owned since 1983.</b> You deal with a local team that has been here through decades of Gulf
+                Coast storms.
+              </li>
+              <li>
+                <b>Certified arborists.</b> Our team includes ISA-certified arborists who can tell you what a tree
+                needs, including when it doesn’t need to come down.
+              </li>
+              <li>
+                <b>Licensed and insured.</b> We carry general liability insurance, and you can
+                <a href={site.coiUrl}> download our certificate of insurance</a>.
+              </li>
+              <li><b>Straight answers.</b> Free estimates, a clear plan and no pressure.</li>
+              <li><b>Open 24/7.</b> When a tree comes down at night, someone answers.</li>
+            </ul>
+            <p><a href="/why-choose-us/">See everything that sets us apart</a></p>
+          </div>
+          <figure>
+            <img
+              src="/images/about-crew-removal.webp"
+              alt="Tri-State Tree Service crew at work on a large tree removal"
+              width="720"
+              height="960"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <h2>What to expect when you call Tri-State Tree</h2>
+        <div class="steps">
+          <article class="card">
+            <h3><span class="num">1</span>Request a free estimate</h3>
+            <p>Fill out the form or call us. Tell us what’s going on with the tree.</p>
+          </article>
+          <article class="card">
+            <h3><span class="num">2</span>We look at the job and explain it</h3>
+            <p>We tell you what the tree needs, what the options are and what each one involves.</p>
+          </article>
+          <article class="card">
+            <h3><span class="num">3</span>Our crew does the work</h3>
+            <p>We handle the tree, the debris and the cleanup, so you’re not left with a mess.</p>
+          </article>
+        </div>
+        <p class="subnote">Storm damage or a tree on the house? Call any hour. We’re open 24/7.</p>
+      </div>
+    </section>
+
+    <section class="body-section" style="padding-top:10px">
+      <div class="wrap">
+        <h2>What Pensacola homeowners say</h2>
+        <div class="revbox">
+          <b>Rated 4.4 stars from over 400 Google reviews</b>
+          <a class="tbtn tbtn-green" href="/reviews/">Read our reviews</a>
+        </div>
+
+        <h2>Serving the Florida and Alabama Gulf Coast</h2>
+        <p class="intro">
+          Our main office is on Mobile Highway in Pensacola, and our crews serve about 70 communities across Northwest
+          Florida and the Alabama Gulf Coast. Find your town on our service areas page.
+        </p>
+        <div class="areas">
+          <article class="card">
+            <h3>Florida</h3>
+            <p><a class="tbtn tbtn-green" href="/service-areas/#fl-service-areas">See Florida cities</a></p>
+          </article>
+          <article class="card">
+            <h3>Alabama</h3>
+            <p><a class="tbtn tbtn-green" href="/service-areas/#al-service-areas">See Alabama cities</a></p>
+          </article>
+        </div>
+
+        <h2>Gulf Coast tree service questions, answered plainly</h2>
+        <div class="faq">
+          {
+            faqs.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <div class="ans-wrap">
+                  <div class="ans">
+                    <p>
+                      {item.permit ? (
+                        <>
+                          Sometimes. Rules differ by city and county and by the type and size of the tree. We can{' '}
+                          <a href="/services/permit-assistance/">help you check</a> before any work starts.
+                        </>
+                      ) : (
+                        item.a
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+        <p class="more">
+          Learn more:
+          <a href="/about-us/">About Tri-State</a> ·
+          <a href="/why-choose-us/">Why choose us</a> ·
+          <a href="/accreditations/">Accreditations</a> ·
+          <a href="/reviews/">Customer reviews</a> ·
+          <a href="/faq/">All FAQs</a> ·
+          <a href="/blog/">Tree care blog</a> ·
+          <a href="/contact-us/">Contact us</a>
+        </p>
+
+        <h2>Our locations in Florida &amp; Alabama</h2>
+        <div class="loc">
+          <div>
+            <p>
+              <b>Tri-State Tree Service</b><br />
+              {site.addressLine1}<br />
+              {site.addressLine2}
+            </p>
+            <p>
+              Phone: <a href={site.phoneHref}>{site.phoneDisplay}</a><br />
+              Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+            </p>
+            <p>{site.hours}</p>
+          </div>
+          <div class="map">
+            <iframe
+              title="Map showing Tri-State Tree Service at 6146 Mobile Hwy, Pensacola, FL"
+              loading="lazy"
+              src={site.mapEmbedUrl}
+              width="1300"
+              height="350"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ctaband">
+      <div class="wrap">
+        <h2>Have a Gulf Coast tree you’re worried about?</h2>
+        <p>
+          Get a free estimate and a straight answer from a Pensacola family company that has been caring for Gulf Coast
+          trees since 1983. Open 24/7.
+        </p>
+        <div class="tbtns">
+          <a class="tbtn tbtn-primary" href="#estimate">Get a free estimate</a>
+          <a class="tbtn tbtn-ghost" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

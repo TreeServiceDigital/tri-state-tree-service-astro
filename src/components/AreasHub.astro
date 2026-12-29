@@ -1,0 +1,110 @@
+---
+import BannerHero from './BannerHero.astro';
+import PageSidebar from './PageSidebar.astro';
+
+interface City {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  intro: string;
+  florida: City[];
+  alabama: City[];
+}
+
+const { intro, florida, alabama } = Astro.props;
+
+function columns(items: City[], sizes: number[]) {
+  let index = 0;
+  return sizes.map((size) => {
+    const slice = items.slice(index, index + size);
+    index += size;
+    return slice;
+  });
+}
+
+const floridaCols = columns(florida, [6, 6, 6, 6]);
+const alabamaCols = columns(alabama, [12, 12, 11, 10]);
+
+const floridaMap =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1752167.2426817515!2d-88.79383024495074!3d30.936932287941406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8890bec5a5ebbf99%3A0x2af195d2a8e5acfc!2sTri-State%20Tree%20Service!5e0!3m2!1sen!2sus!4v1773262044935!5m2!1sen!2sus';
+const alabamaMap =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1752167.2426817515!2d-88.79383024495074!3d30.936932287941406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8797686b38b4d22f%3A0xaf81305a53ff7ed4!2sTri-State%20Tree%20Service!5e0!3m2!1sen!2sus!4v1773263469291!5m2!1sen!2sus';
+---
+
+<BannerHero title="Service Areas" />
+<section class="landing">
+  <div class="landing__inner landing__inner--areas">
+    <div class="landing-body">
+      <h2 class="areas-intro">{intro}</h2>
+      <h3 id="fl-service-areas" class="city-heading">Florida</h3>
+      <div class="city-cols">
+        {
+          floridaCols.map((col) => (
+            <div class="city-col">
+              {col.map((city) => (
+                <a class="city-card" href={city.href}>
+                  <span class="city-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 1792 1792" width="28" height="28">
+                      <g transform="translate(0 1536) scale(1 -1)">
+                        <path
+                          fill="currentColor"
+                          d="M1402 433q-32 -80 -76 -138t-91 -88.5t-99 -46.5t-101.5 -14.5t-96.5 8.5t-86.5 22t-69.5 27.5t-46 22.5l-17 10q-113 -228 -289.5 -359.5t-384.5 -132.5q-19 0 -32 13t-13 32t13 31.5t32 12.5q173 1 322.5 107.5t251.5 294.5q-36 -14 -72 -23t-83 -13t-91 2.5t-93 28.5t-92 59t-84.5 100t-74.5 146q114 47 214 57t167.5 -7.5t124.5 -56.5t88.5 -77t56.5 -82q53 131 79 291q-7 -1 -18 -2.5t-46.5 -2.5t-69.5 0.5t-81.5 10t-88.5 23t-84 42.5t-75 65t-54.5 94.5t-28.5 127.5q70 28 133.5 36.5t112.5 -1t92 -30t73.5 -50t56 -61t42 -63t27.5 -56t16 -39.5l4 -16q12 122 12 195q-8 6 -21.5 16t-49 44.5t-63.5 71.5t-54 93t-33 112.5t12 127t70 138.5q73 -25 127.5 -61.5t84.5 -76.5t48 -85t20.5 -89t-0.5 -85.5t-13 -76.5t-19 -62t-17 -42l-7 -15q1 -4 1 -50t-1 -72q3 7 10 18.5t30.5 43t50.5 58t71 55.5t91.5 44.5t112 14.5t132.5 -24q-2 -78 -21.5 -141.5t-50 -104.5t-69.5 -71.5t-81.5 -45.5t-84.5 -24t-80 -9.5t-67.5 1t-46.5 4.5l-17 3q-23 -147 -73 -283q6 7 18 18.5t49.5 41t77.5 52.5t99.5 42t117.5 20t129 -23.5t137 -77.5z"
+                        ></path>
+                      </g>
+                    </svg>
+                  </span>
+                  <span class="city-card__name">{city.name}</span>
+                </a>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+      <div class="areas-map">
+        <iframe
+          src={floridaMap}
+          width="600"
+          height="450"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Tri-State Tree Service Florida service area map"></iframe>
+      </div>
+      <h3 id="al-service-areas" class="city-heading">Alabama</h3>
+      <div class="city-cols">
+        {
+          alabamaCols.map((col) => (
+            <div class="city-col">
+              {col.map((city) => (
+                <a class="city-card" href={city.href}>
+                  <span class="city-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 1792 1792" width="28" height="28">
+                      <g transform="translate(0 1536) scale(1 -1)">
+                        <path
+                          fill="currentColor"
+                          d="M1402 433q-32 -80 -76 -138t-91 -88.5t-99 -46.5t-101.5 -14.5t-96.5 8.5t-86.5 22t-69.5 27.5t-46 22.5l-17 10q-113 -228 -289.5 -359.5t-384.5 -132.5q-19 0 -32 13t-13 32t13 31.5t32 12.5q173 1 322.5 107.5t251.5 294.5q-36 -14 -72 -23t-83 -13t-91 2.5t-93 28.5t-92 59t-84.5 100t-74.5 146q114 47 214 57t167.5 -7.5t124.5 -56.5t88.5 -77t56.5 -82q53 131 79 291q-7 -1 -18 -2.5t-46.5 -2.5t-69.5 0.5t-81.5 10t-88.5 23t-84 42.5t-75 65t-54.5 94.5t-28.5 127.5q70 28 133.5 36.5t112.5 -1t92 -30t73.5 -50t56 -61t42 -63t27.5 -56t16 -39.5l4 -16q12 122 12 195q-8 6 -21.5 16t-49 44.5t-63.5 71.5t-54 93t-33 112.5t12 127t70 138.5q73 -25 127.5 -61.5t84.5 -76.5t48 -85t20.5 -89t-0.5 -85.5t-13 -76.5t-19 -62t-17 -42l-7 -15q1 -4 1 -50t-1 -72q3 7 10 18.5t30.5 43t50.5 58t71 55.5t91.5 44.5t112 14.5t132.5 -24q-2 -78 -21.5 -141.5t-50 -104.5t-69.5 -71.5t-81.5 -45.5t-84.5 -24t-80 -9.5t-67.5 1t-46.5 4.5l-17 3q-23 -147 -73 -283q6 7 18 18.5t49.5 41t77.5 52.5t99.5 42t117.5 20t129 -23.5t137 -77.5z"
+                        ></path>
+                      </g>
+                    </svg>
+                  </span>
+                  <span class="city-card__name">{city.name}</span>
+                </a>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+      <div class="areas-map">
+        <iframe
+          src={alabamaMap}
+          width="600"
+          height="450"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Tri-State Tree Service Alabama service area map"></iframe>
+      </div>
+    </div>
+    <PageSidebar variant="areas" />
+  </div>
+</section>

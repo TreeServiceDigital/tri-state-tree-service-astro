@@ -1,0 +1,33 @@
+---
+import type { ArchivePost } from '../data/content';
+import ArchiveList from './ArchiveList.astro';
+
+interface Props {
+  html: string;
+  posts: ArchivePost[];
+  pagination?: { older: string; newer: string };
+}
+
+const { html, posts, pagination } = Astro.props;
+---
+
+<div class="tst-page" set:html={html} />
+<section class="author-posts">
+  <div class="wrap">
+    <ArchiveList posts={posts} pagination={pagination} showCategory={false} />
+  </div>
+</section>
+<div class="tst-page">
+  <div class="tst">
+    <section class="ctaband">
+      <div class="wrap">
+        <h2>Have a tree question?</h2>
+        <p>Free estimate. Straight answers. We are open 24/7.</p>
+        <div class="tbtns">
+          <a class="tbtn tbtn-primary" href="/contact-us/">Get a free estimate</a>
+          <a class="tbtn tbtn-ghost" href="tel:+18508768003">Call 850-876-8003</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

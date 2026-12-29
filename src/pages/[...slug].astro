@@ -1,0 +1,188 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { pages } from '../data/pages';
+import { contentByPath } from '../data/content';
+import TstPage from '../components/TstPage.astro';
+import LandingPage from '../components/LandingPage.astro';
+import BlogArchive from '../components/BlogArchive.astro';
+import PostPage from '../components/PostPage.astro';
+import AreasHub from '../components/AreasHub.astro';
+import ContactPage from '../components/ContactPage.astro';
+import ReviewsPage from '../components/ReviewsPage.astro';
+import AuthorPage from '../components/AuthorPage.astro';
+import BannerHero from '../components/BannerHero.astro';
+import ArchiveList from '../components/ArchiveList.astro';
+import PageSidebar from '../components/PageSidebar.astro';
+
+export function getStaticPaths() {
+  return pages.map((page) => ({
+    params: { slug: page.path.replace(/^\/|\/$/g, '') },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const content = contentByPath[page.path];
+const title = content?.title || page.title;
+const description = content ? content.description : page.description;
+const locationTestimonials = new Set([
+  '/service-areas/bay-minette-al-tree-service/',
+  '/service-areas/crestview-fl-tree-service/',
+  '/service-areas/destin-fl-tree-service/',
+  '/service-areas/foley-al-tree-service/',
+  '/service-areas/fort-walton-fl-tree-service/',
+  '/service-areas/gulf-breeze-fl-tree-service/',
+  '/service-areas/gulf-shores-al-tree-service/',
+  '/service-areas/orange-beach-al-tree-service/',
+  '/service-areas/seminole-al-tree-service/',
+  '/service-areas/shalimar-fl-tree-service/',
+  '/service-areas/spanish-fort-al-tree-service/',
+  '/service-areas/tree-service-allenville-al/',
+  '/service-areas/tree-service-atmore-al/',
+  '/service-areas/tree-service-axis-al/',
+  '/service-areas/tree-service-bayou-la-batre-al/',
+  '/service-areas/tree-service-bon-secour-al/',
+  '/service-areas/tree-service-brewton-al/',
+  '/service-areas/tree-service-bucks-al/',
+  '/service-areas/tree-service-century-fl/',
+  '/service-areas/tree-service-chickasaw-al/',
+  '/service-areas/tree-service-chunchula-al/',
+  '/service-areas/tree-service-citronelle-al/',
+  '/service-areas/tree-service-coden-al/',
+  '/service-areas/tree-service-creola-al/',
+  '/service-areas/tree-service-daphne-al/',
+  '/service-areas/tree-service-dauphin-island-al/',
+  '/service-areas/tree-service-eight-mile-al/',
+  '/service-areas/tree-service-elberta-al/',
+  '/service-areas/tree-service-fairhope-al/',
+  '/service-areas/tree-service-flomaton-al/',
+  '/service-areas/tree-service-grand-bay-al/',
+  '/service-areas/tree-service-irvington-al/',
+  '/service-areas/tree-service-jay-fl/',
+  '/service-areas/tree-service-lillian-al/',
+  '/service-areas/tree-service-loxley-al/',
+  '/service-areas/tree-service-magnolia-springs-al/',
+  '/service-areas/tree-service-mary-esther-fl/',
+  '/service-areas/tree-service-mobile-al/',
+  '/service-areas/tree-service-mt-vernon-al/',
+  '/service-areas/tree-service-niceville-fl/',
+  '/service-areas/tree-service-panama-city-fl/',
+  '/service-areas/tree-service-perdido-al/',
+  '/service-areas/tree-service-prichard-al/',
+  '/service-areas/tree-service-robertsdale-al/',
+  '/service-areas/tree-service-saraland-al/',
+  '/service-areas/tree-service-satsuma-al/',
+  '/service-areas/tree-service-semmes-al/',
+  '/service-areas/tree-service-silverhill-al/',
+  '/service-areas/tree-service-stapleton-al/',
+  '/service-areas/tree-service-stockton-al/',
+  '/service-areas/tree-service-summerdale-al/',
+  '/service-areas/tree-service-tallahassee-fl/',
+  '/service-areas/tree-service-tanner-williams-al/',
+  '/service-areas/tree-service-theodore-al/',
+  '/service-areas/tree-service-tillmans-corner-al/',
+  '/service-areas/tree-service-wilmer-al/',
+  '/service-areas/valparaiso-fl-tree-service/',
+]);
+---
+
+<Layout title={title} description={description} path={page.path}>
+  {
+    !content && (
+      <section class="placeholder">
+        <div class="wrap">
+          <h1>{page.h1}</h1>
+        </div>
+      </section>
+    )
+  }
+  {content?.template === 'tst' && content.html && <TstPage html={content.html} />}
+  {
+    content?.template === 'author' && content.html && (
+      <AuthorPage html={content.html} posts={content.posts ?? []} pagination={content.pagination} />
+    )
+  }
+  {
+    (content?.template === 'service' || content?.template === 'services-hub') && (
+      <LandingPage h1={content.h1} html={content.html} sidebarVariant="services" />
+    )
+  }
+  {
+    content?.template === 'location' && (
+      <LandingPage h1={content.h1} html={content.html} sidebarVariant="areas">
+        {locationTestimonials.has(page.path) && (
+          <section class="payments-note">
+            <div class="wrap">
+              <h3>Testimonials</h3>
+              <h2>Our mission is very clear - Customer Satisfaction</h2>
+              <p>We are an ISA (International Society of Arboriculture) tree specialists, and we are fully licensed and insured.</p>
+            </div>
+          </section>
+        )}
+      </LandingPage>
+    )
+  }
+  {content?.template === 'privacy' && <LandingPage h1={content.h1} html={content.html} sidebar={false} privacy={true} />}
+  {
+    content?.template === 'payments' && (
+      <LandingPage h1={content.h1} html={content.html} sidebarVariant="areas">
+        <section class="payments-note">
+          <div class="wrap">
+            <h3>Testimonials</h3>
+            <h2>Our mission is very clear - Customer Satisfaction</h2>
+            <p>We are an ISA (International Society of Arboriculture) tree specialists, and we are fully licensed and insured.</p>
+          </div>
+        </section>
+      </LandingPage>
+    )
+  }
+  {content?.template === 'blog' && (
+    <BlogArchive h1={content.h1} posts={content.posts ?? []} pagination={content.pagination} banner={true} />
+  )}
+  {
+    content?.template === 'category' && (
+      <BlogArchive h1={content.h1} posts={content.posts ?? []} pagination={content.pagination} banner={true} />
+    )
+  }
+  {
+    content?.template === 'post' && (
+      <PostPage
+        h1={content.h1}
+        date={content.date}
+        category={content.category}
+        categoryHref={content.categoryHref}
+        image={content.image}
+        content={content.content ?? ''}
+        bio={content.bio}
+      />
+    )
+  }
+  {
+    content?.template === 'areas-hub' && (
+      <AreasHub intro={content.intro ?? ''} florida={content.florida ?? []} alabama={content.alabama ?? []} />
+    )
+  }
+  {content?.template === 'contact' && <ContactPage />}
+  {
+    content?.template === 'reviews' && (
+      <ReviewsPage
+        googleUrl={content.googleUrl ?? ''}
+        facebookUrl={content.facebookUrl ?? ''}
+        nicejobId={content.nicejobId ?? ''}
+      />
+    )
+  }
+  {
+    content?.template === 'overlay' && (
+      <>
+        <BannerHero title="Form" />
+        <section class="landing">
+          <div class="landing__inner">
+            <ArchiveList posts={content.posts ?? []} showCategory={false} />
+            <PageSidebar variant="blog" />
+          </div>
+        </section>
+      </>
+    )
+  }
+</Layout>

@@ -1,0 +1,96 @@
+---
+import { navItems, site } from '../data/site';
+import { contentByPath } from '../data/content';
+
+interface Props {
+  variant?: 'services' | 'areas' | 'blog';
+}
+
+const { variant = 'services' } = Astro.props;
+const services = navItems.find((item) => item.label === 'Services')?.children ?? [];
+const recentPosts = (contentByPath['/blog/']?.posts ?? []).slice(0, 5);
+const categories = [
+  { label: 'General Tree-Related Tips', href: '/category/general-tree-related-tips/' },
+  { label: 'Palm Tree Trimming', href: '/category/palm-tree-trimming/' },
+  { label: 'Planting Trees', href: '/category/planting-trees/' },
+  { label: 'Professional Tree Services', href: '/category/professional-tree-services/' },
+  { label: 'Seasonal Tree Care Guide', href: '/category/seasonal-tree-care-guide/' },
+  { label: 'Stump Grinding and Removal', href: '/category/stump-grinding-and-removal/' },
+  { label: 'Stump Removal', href: '/category/stump-removal/' },
+  { label: 'Tree Care Services', href: '/category/tree-care-services/' },
+  { label: 'Tree Healthcare', href: '/category/tree-healthcare/' },
+  { label: 'Tree Planting Guide', href: '/category/tree-planting-guide/' },
+  { label: 'Tree Removal Services', href: '/category/tree-removal-services/' },
+  { label: 'Tree Service', href: '/category/tree-service/' },
+  { label: 'Tree Trimming and Pruning', href: '/category/tree-trimming-and-pruning/' },
+  { label: 'Tree Trimming Guide', href: '/category/tree-trimming-guide/' },
+  { label: 'Uncategorized', href: '/category/uncategorized/' },
+];
+---
+
+<aside class="page-sidebar">
+  <p>
+    <a class="tbtn tbtn-green" href="#estimate">Request A Free Estimate</a>
+  </p>
+  <div class="callout">
+    <p>Call Us Today for More Info</p>
+    <h3>
+      <a href={site.phoneHref}>{site.phoneDisplay}</a>
+    </h3>
+  </div>
+  {
+    variant === 'services' && (
+      <div class="side-widget">
+        <h4>Our Services</h4>
+        <ul>
+          {services.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
+    variant === 'areas' && (
+      <div class="side-widget">
+        <h4>Service Areas</h4>
+        <ul>
+          <li>
+            <a href="/service-areas/#fl-service-areas">Florida</a>
+          </li>
+          <li>
+            <a href="/service-areas/#al-service-areas">Alabama</a>
+          </li>
+        </ul>
+      </div>
+    )
+  }
+  {
+    variant === 'blog' && (
+      <>
+        <div class="side-widget">
+          <h4>Recent Posts</h4>
+          <ul>
+            {recentPosts.map((post) => (
+              <li>
+                <a href={post.href}>{post.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="side-widget">
+          <h4>Categories</h4>
+          <ul>
+            {categories.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </>
+    )
+  }
+</aside>

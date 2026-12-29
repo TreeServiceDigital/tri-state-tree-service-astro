@@ -1,0 +1,85 @@
+---
+import { navItems, site } from '../data/site';
+
+const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+---
+
+<div class="site-chrome" id="site-chrome">
+<div class="topbar">
+  <div class="topbar__inner">
+    <p class="topbar__item">Proudly Based in Pensacola, FL</p>
+    <a class="topbar__item" href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a class="site-logo" href="/" aria-label="Tri-State Tree Service home">
+      <img src="/images/logo.webp" width="220" height="163" alt="Tri-State Tree Service" />
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Open menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" data-nav>
+      <div class="site-nav__panel">
+      <ul class="site-nav__list">
+        {
+          navItems.map((item) => (
+            <li class:list={['site-nav__item', item.children && 'has-dropdown']}>
+              {item.children ? (
+                <>
+                  <button
+                    class="site-nav__link site-nav__parent"
+                    type="button"
+                    aria-expanded="false"
+                    data-dropdown-toggle
+                  >
+                    {item.label}
+                    <span class="caret" aria-hidden="true"></span>
+                  </button>
+                  <ul class="dropdown">
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          class:list={[currentPath === child.href && 'is-current']}
+                          {...(child.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <a
+                  class:list={['site-nav__link', currentPath === item.href && 'is-current']}
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+        <li class="site-nav__item site-nav__phone">
+          <a href={site.phoneHref}>
+            <img src="/images/phone-icon.webp" width="22" height="22" alt="" aria-hidden="true" />
+            {site.phoneDisplay}
+          </a>
+        </li>
+      </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+</div>

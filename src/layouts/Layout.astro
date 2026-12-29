@@ -1,0 +1,293 @@
+---
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/ubuntu/latin-400.css';
+import '@fontsource/ubuntu/latin-500.css';
+import '@fontsource/ubuntu/latin-700.css';
+import montserrat400 from '@fontsource/montserrat/files/montserrat-latin-400-normal.woff2?url';
+import montserrat500 from '@fontsource/montserrat/files/montserrat-latin-500-normal.woff2?url';
+import montserrat600 from '@fontsource/montserrat/files/montserrat-latin-600-normal.woff2?url';
+import montserrat700 from '@fontsource/montserrat/files/montserrat-latin-700-normal.woff2?url';
+import montserrat800 from '@fontsource/montserrat/files/montserrat-latin-800-normal.woff2?url';
+import ubuntu400 from '@fontsource/ubuntu/files/ubuntu-latin-400-normal.woff2?url';
+import ubuntu500 from '@fontsource/ubuntu/files/ubuntu-latin-500-normal.woff2?url';
+import ubuntu700 from '@fontsource/ubuntu/files/ubuntu-latin-700-normal.woff2?url';
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import Tracking from '../components/Tracking.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import EstimateModal from '../components/EstimateModal.astro';
+import Lightbox from '../components/Lightbox.astro';
+import NiceJob from '../components/NiceJob.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+  preloadHero?: boolean;
+}
+
+const { title, description, path = Astro.url.pathname, ogImage, preloadHero = false } = Astro.props;
+const canonicalPath = path.endsWith('/') ? path : `${path}/`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead title={title} description={description} path={canonicalPath} ogImage={ogImage} />
+    <script is:inline>
+      (function () {
+        if (location.hostname !== 'localhost') return;
+        var localApi = 'http://localhost:8095';
+        var liveApi = 'https://api.nicejob.co';
+        var rewrite = function (url) {
+          return typeof url === 'string' && url.indexOf(localApi) === 0 ? liveApi + url.slice(localApi.length) : url;
+        };
+        var open = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          arguments[1] = rewrite(url);
+          return open.apply(this, arguments);
+        };
+        if (window.fetch) {
+          var fetch_ = window.fetch;
+          window.fetch = function (input, init) {
+            if (typeof input === 'string') input = rewrite(input);
+            else if (input && typeof input.url === 'string') input = new Request(rewrite(input.url), input);
+            return fetch_.call(this, input, init);
+          };
+        }
+        if (navigator.sendBeacon) {
+          var sendBeacon = navigator.sendBeacon.bind(navigator);
+          navigator.sendBeacon = function (url, data) {
+            return sendBeacon(rewrite(url), data);
+          };
+        }
+      })();
+    </script>
+    <Tracking />
+    <link rel="preload" href={montserrat400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserrat500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserrat600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserrat700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserrat800} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={ubuntu400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={ubuntu500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={ubuntu700} as="font" type="font/woff2" crossorigin />
+    {
+      preloadHero && (
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-heritage-oak-1280.webp"
+          imagesrcset="/images/hero-heritage-oak-768.webp 768w, /images/hero-heritage-oak-1280.webp 1200w, /images/hero-heritage-oak.webp 1440w"
+          imagesizes="100vw"
+          type="image/webp"
+          fetchpriority="high"
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <EstimateModal />
+    <Lightbox />
+    <NiceJob />
+    <script>
+      const chrome = document.getElementById('site-chrome');
+      const header = document.getElementById('site-header');
+      const toggle = document.querySelector('[data-nav-toggle]');
+      const nav = document.querySelector('[data-nav]');
+      const dropdownToggles = document.querySelectorAll('[data-dropdown-toggle]');
+      const estimate = document.getElementById('estimate');
+
+      const setNavOpen = (open: boolean) => {
+        document.body.classList.toggle('nav-open', open);
+        toggle?.setAttribute('aria-expanded', String(open));
+      };
+
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        setNavOpen(open);
+      });
+
+      dropdownToggles.forEach((button) => {
+        button.addEventListener('click', () => {
+          const item = button.parentElement;
+          const expanded = button.getAttribute('aria-expanded') === 'true';
+          dropdownToggles.forEach((other) => {
+            if (other !== button) {
+              other.setAttribute('aria-expanded', 'false');
+              other.parentElement?.classList.remove('is-open');
+            }
+          });
+          button.setAttribute('aria-expanded', String(!expanded));
+          item?.classList.toggle('is-open', !expanded);
+        });
+      });
+
+      document.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement | null;
+        if (!target?.closest('.has-dropdown') && window.matchMedia('(min-width: 981px)').matches) {
+          dropdownToggles.forEach((button) => {
+            button.setAttribute('aria-expanded', 'false');
+            button.parentElement?.classList.remove('is-open');
+          });
+        }
+      });
+
+      const openEstimate = () => {
+        if (estimate instanceof HTMLDialogElement && !estimate.open) estimate.showModal();
+      };
+
+      document.querySelectorAll('[href="#estimate"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          setNavOpen(false);
+          openEstimate();
+        });
+      });
+
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setNavOpen(false));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setNavOpen(false);
+      });
+
+      document.querySelector('[data-close-estimate]')?.addEventListener('click', () => {
+        if (estimate instanceof HTMLDialogElement) estimate.close();
+      });
+
+      estimate?.addEventListener('click', (event) => {
+        if (event.target === estimate && estimate instanceof HTMLDialogElement) estimate.close();
+      });
+
+      if (window.location.hash === '#estimate') openEstimate();
+
+      const onScroll = () => {
+        const scrolled = window.scrollY > 8;
+        chrome?.classList.toggle('is-scrolled', scrolled);
+        header?.classList.toggle('is-scrolled', scrolled);
+      };
+
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = lightbox?.querySelector('img');
+      const lightboxLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]'));
+      let lightboxIndex = 0;
+
+      const showLightbox = (index: number) => {
+        if (!(lightbox instanceof HTMLElement) || !(lightboxImage instanceof HTMLImageElement) || !lightboxLinks.length) {
+          return;
+        }
+        lightboxIndex = (index + lightboxLinks.length) % lightboxLinks.length;
+        const link = lightboxLinks[lightboxIndex];
+        lightboxImage.src = link.dataset.lightbox || link.href;
+        lightboxImage.alt = link.querySelector('img')?.alt || '';
+        lightboxImage.removeAttribute('aria-hidden');
+        lightbox.hidden = false;
+        document.body.classList.add('lightbox-open');
+        document.documentElement.classList.add('lightbox-open');
+      };
+
+      const closeLightbox = () => {
+        if (!(lightbox instanceof HTMLElement)) return;
+        lightbox.hidden = true;
+        lightboxImage?.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('lightbox-open');
+        document.documentElement.classList.remove('lightbox-open');
+      };
+
+      lightboxLinks.forEach((link, index) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          showLightbox(index);
+        });
+      });
+
+      lightbox?.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
+      lightbox?.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => showLightbox(lightboxIndex - 1));
+      lightbox?.querySelector('[data-lightbox-next]')?.addEventListener('click', () => showLightbox(lightboxIndex + 1));
+      lightbox?.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      lightbox?.addEventListener(
+        'wheel',
+        (event) => {
+          event.preventDefault();
+        },
+        { passive: false },
+      );
+
+      lightbox?.addEventListener(
+        'touchmove',
+        (event) => {
+          event.preventDefault();
+        },
+        { passive: false },
+      );
+
+      document.addEventListener('keydown', (event) => {
+        if (!(lightbox instanceof HTMLElement) || lightbox.hidden) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
+        if (event.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+      });
+
+      document.querySelectorAll('.faq details, .tst details').forEach((details) => {
+        const summary = details.querySelector('summary');
+        const wrap = details.querySelector('.ans-wrap');
+        if (!(summary instanceof HTMLElement) || !(wrap instanceof HTMLElement)) return;
+
+        details.classList.add('is-ready');
+        if (details.open) details.classList.add('is-open');
+        wrap.style.gridTemplateRows = details.open ? '1fr' : '0fr';
+
+        summary.addEventListener('click', (event) => {
+          event.preventDefault();
+          const opening = !details.classList.contains('is-open');
+
+          if (opening) {
+            details.open = true;
+            details.classList.add('is-open');
+            wrap.style.gridTemplateRows = '0fr';
+            requestAnimationFrame(() => {
+              wrap.style.gridTemplateRows = '1fr';
+            });
+            return;
+          }
+
+          details.classList.remove('is-open');
+          wrap.style.gridTemplateRows = '0fr';
+          let closed = false;
+          const finish = () => {
+            if (closed) return;
+            closed = true;
+            wrap.removeEventListener('transitionend', onEnd);
+            if (!details.classList.contains('is-open')) details.open = false;
+          };
+          const onEnd = (transitionEvent: TransitionEvent) => {
+            if (transitionEvent.target !== wrap) return;
+            finish();
+          };
+          wrap.addEventListener('transitionend', onEnd);
+          window.setTimeout(finish, 400);
+        });
+      });
+    </script>
+  </body>
+</html>

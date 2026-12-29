@@ -1,0 +1,28 @@
+---
+import BannerHero from './BannerHero.astro';
+
+interface Props {
+  googleUrl: string;
+  facebookUrl: string;
+  nicejobId: string;
+}
+
+const { googleUrl, facebookUrl } = Astro.props;
+---
+
+<BannerHero title="Reviews" />
+<section class="reviews-hero">
+  <p class="reviews-hero__stars" aria-hidden="true">★★★★☆</p>
+  <h2>Rated 4.4 stars from over 400 Google reviews</h2>
+  <p>Our customers tell the story best. Read what your neighbors say about Tri-State Tree Service.</p>
+  <div class="tbtns">
+    <a class="tbtn tbtn-primary" href={googleUrl} target="_blank" rel="noopener noreferrer">Read our Google reviews</a>
+  </div>
+  <p class="reviews-hero__also">
+    Also find us on <a href={facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a>
+  </p>
+</section>
+<section class="reviews-widget">
+  <div class="nj-stories" ></div>
+  <script type="text/javascript" is:inline src="https://cdn.nicejob.co/js/sdk.min.js?id=6112448484868096" defer></script>
+</section>

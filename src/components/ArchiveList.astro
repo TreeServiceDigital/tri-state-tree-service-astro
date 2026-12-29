@@ -1,0 +1,52 @@
+---
+import type { ArchivePost } from '../data/content';
+
+interface Props {
+  posts: ArchivePost[];
+  pagination?: { older: string; newer: string };
+  showCategory?: boolean;
+}
+
+const { posts, pagination, showCategory = true } = Astro.props;
+---
+
+<div class="archive-list">
+  {
+    posts.map((post) => (
+      <article class="archive-card">
+        {post.image && (
+          <a class="archive-card__media" href={post.href}>
+            <img
+              src={post.image.src}
+              alt={post.image.alt || post.title}
+              width={post.image.width}
+              height={post.image.height}
+              loading="lazy"
+            />
+          </a>
+        )}
+        <h2>
+          <a href={post.href}>{post.title}</a>
+        </h2>
+        <p class="archive-card__meta">
+          {post.date}
+          {showCategory && post.category && (
+            <>
+              {' '}
+              | <a href={`/category/${post.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`}>{post.category}</a>
+            </>
+          )}
+        </p>
+        {post.excerpt && <p>{post.excerpt}</p>}
+      </article>
+    ))
+  }
+  {
+    pagination && (pagination.older || pagination.newer) && (
+      <nav class="archive-pagination" aria-label="Pagination">
+        {pagination.older ? <a href={pagination.older}>« Older Entries</a> : <span></span>}
+        {pagination.newer ? <a href={pagination.newer}>Newer Entries »</a> : <span></span>}
+      </nav>
+    )
+  }
+</div>

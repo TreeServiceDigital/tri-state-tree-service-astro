@@ -1,0 +1,48 @@
+---
+import type { ContentImage } from '../data/content';
+import BannerHero from './BannerHero.astro';
+import PageSidebar from './PageSidebar.astro';
+
+interface Props {
+  h1: string;
+  date?: string;
+  category?: string;
+  categoryHref?: string;
+  image?: ContentImage | null;
+  content: string;
+  bio?: string;
+}
+
+const { h1, date, category, categoryHref, image, content, bio } = Astro.props;
+---
+
+<BannerHero title={h1} />
+<section class="landing">
+  <div class="landing__inner">
+    <article class="post-body">
+      <p class="archive-card__meta">
+        {date}
+        {category && categoryHref && (
+          <>
+            {' '}
+            | <a href={categoryHref}>{category}</a>
+          </>
+        )}
+      </p>
+      {
+        image && (
+          <img
+            class="post-body__image"
+            src={image.src}
+            alt={image.alt || h1}
+            width={image.width}
+            height={image.height}
+          />
+        )
+      }
+      <div class="landing-body" set:html={content} />
+      {bio && <div set:html={bio} />}
+    </article>
+    <PageSidebar variant="blog" />
+  </div>
+</section>
