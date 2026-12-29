@@ -12,6 +12,7 @@ export default defineConfig({
     '/index.php': '/',
     '/divi_overlay/form': '/',
     '/services/tree-health-care': '/services/tree-healthcare/',
+    '/sitemap_index.xml': '/sitemap.xml',
   },
   integrations: [redirectsIntegration()],
 });

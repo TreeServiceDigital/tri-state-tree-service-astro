@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { homepageFaqs as faqs } from '../data/faqs';
 import { site } from '../data/site';
 
 const services = [
@@ -85,33 +86,6 @@ const services = [
   },
 ];
 
-const faqs = [
-  {
-    q: 'What tree services do you offer?',
-    a: 'Tree removal, trimming and pruning, emergency storm cleanup, stump grinding, land clearing, excavation, tree health care and commercial tree service for Pensacola and the Gulf Coast.',
-  },
-  {
-    q: 'How much does tree removal cost in Pensacola?',
-    a: 'It depends on the tree’s size and height, how close it is to your house or power lines, how easy it is to reach and whether it’s already damaged. We give free estimates so the price is based on your tree, not an average.',
-  },
-  {
-    q: 'Is tree trimming really necessary?',
-    a: 'Often, yes. Trimming removes dead or weak limbs before a storm does, keeps branches off your roof and helps the tree grow stronger. We’ll tell you if a tree doesn’t need work.',
-  },
-  {
-    q: 'Do I need a permit to remove a tree in Pensacola?',
-    a: 'Sometimes. Rules differ by city and county and by the type and size of the tree. We can help you check before any work starts.',
-    permit: true,
-  },
-  {
-    q: 'Can I remove a tree myself?',
-    a: 'Small trees, maybe. Anything large, near a structure or near power lines is dangerous and best left to trained, insured crews.',
-  },
-  {
-    q: 'Do you work nights and weekends?',
-    a: 'Yes. We’re open 24/7 for storm damage and emergencies.',
-  },
-];
 ---
 
 <Layout

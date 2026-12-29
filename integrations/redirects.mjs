@@ -11,6 +11,8 @@ const aliasRedirects = {
   '/divi_overlay/form/': '/',
   '/services/tree-health-care': '/services/tree-healthcare/',
   '/services/tree-health-care/': '/services/tree-healthcare/',
+  '/sitemap_index.xml': '/sitemap.xml',
+  '/sitemap_index.xml/': '/sitemap.xml',
 };
 
 function getRedirect(rawUrl = '/') {
