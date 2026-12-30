@@ -7,9 +7,16 @@ interface Props {
   description: string;
   path: string;
   ogImage?: string;
+  robots?: string;
 }
 
-const { title, description, path, ogImage = '/images/og-logo.webp' } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  ogImage = '/images/og-logo.webp',
+  robots = 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
+} = Astro.props;
 const seo = seoByPath[path];
 const ogType = seo?.ogType || 'website';
 const extraSchemas = extraSchemasForPath(path);
@@ -19,7 +26,7 @@ const extraSchemas = extraSchemasForPath(path);
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 {description && <meta name="description" content={description} />}
-<meta name="robots" content="noindex, nofollow" />
+<meta name="robots" content={robots} />
 <link rel="canonical" href={path} />
 <meta property="og:locale" content="en_US" />
 <meta property="og:type" content={ogType} />

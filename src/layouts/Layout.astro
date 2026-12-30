@@ -30,16 +30,24 @@ interface Props {
   path?: string;
   ogImage?: string;
   preloadHero?: boolean;
+  robots?: string;
 }
 
-const { title, description, path = Astro.url.pathname, ogImage, preloadHero = false } = Astro.props;
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  ogImage,
+  preloadHero = false,
+  robots,
+} = Astro.props;
 const canonicalPath = path.endsWith('/') ? path : `${path}/`;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SeoHead title={title} description={description} path={canonicalPath} ogImage={ogImage} />
+    <SeoHead title={title} description={description} path={canonicalPath} ogImage={ogImage} robots={robots} />
     <script is:inline>
       (function () {
         if (location.hostname !== 'localhost') return;

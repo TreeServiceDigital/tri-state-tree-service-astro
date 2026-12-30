@@ -4,6 +4,7 @@ import redirectsIntegration from './integrations/redirects.mjs';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://tristatetree.com',
   trailingSlash: 'always',
   redirects: {
     '/about': '/about-us/',

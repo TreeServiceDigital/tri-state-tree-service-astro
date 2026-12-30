@@ -505,7 +505,7 @@ a.topbar__item:hover {
 }
 
 .home {
-  --wrap: 1040px;
+  --wrap: 1280px;
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 17px;
@@ -514,7 +514,7 @@ a.topbar__item:hover {
 }
 
 .wrap {
-  max-width: var(--wrap, 1040px);
+  max-width: var(--wrap, 1280px);
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -1569,7 +1569,7 @@ a.topbar__item:hover {
 }
 
 .landing__inner {
-  width: min(1080px, calc(100% - 40px));
+  width: min(1280px, calc(100% - 40px));
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
@@ -2124,7 +2124,7 @@ body.lightbox-open {
 }
 
 .payments-note .wrap {
-  width: min(1080px, calc(100% - 40px));
+  width: min(1280px, calc(100% - 40px));
   margin: 0 auto;
 }
 
@@ -2502,7 +2502,7 @@ body.lightbox-open {
 }
 
 .tst-page .tst .wrap {
-  max-width: 1040px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -2869,7 +2869,7 @@ body.lightbox-open {
 }
 
 .author-posts .wrap {
-  max-width: 1040px;
+  max-width: 1280px;
 }
 
 @media (max-width: 980px) {
@@ -2880,7 +2880,7 @@ body.lightbox-open {
   .landing__inner,
   .landing__inner--areas,
   .site-footer__cols {
-    width: min(1080px, calc(100% - 40px));
+    width: min(1280px, calc(100% - 40px));
     grid-template-columns: 1fr;
     gap: 36px;
   }
@@ -2966,6 +2966,6 @@ body.lightbox-open {
   }
 
   .reviews-widget {
-    width: min(1080px, calc(100% - 40px));
+    width: min(1280px, calc(100% - 40px));
   }
 }
